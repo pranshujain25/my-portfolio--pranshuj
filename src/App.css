@@ -1,91 +1,301 @@
 /* src/App.css */
 
-/* --- Universal Style & Dark Theme --- */
+/* --- 1. Global Styles & Variables --- */
+:root {
+  --dark-navy-rgba: rgba(10, 25, 47, 0.9); /* NEW: RGBA for transparent overlay */
+  --dark-navy: #0A192F;
+  --light-navy: #112240;
+  --slate: #8892b0;
+  --light-slate: #a8b2d1;
+  --white: #e6f1ff;
+  --accent: #64FFDA; 
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
 body {
-  background-color: #121212; /* A deep, rich black */
-  color: #e0e0e0; /* A soft, easy-to-read white */
-  font-family: 'Poppins', sans-serif; /* A modern, clean font (add from Google Fonts for best results) */
+  /* This path is relative to the `src` folder. */
+  background: 
+    url('./assets/background.jpg'); /* CHANGE THIS LINE */
+    
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  color: var(--slate);
+  font-family: var(--font-sans);
   margin: 0;
   padding: 0;
-  scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+  scroll-behavior: smooth;
+  line-height: 1.6;
 }
 
-/* --- Typography & Accent Colors --- */
+/* --- 2. Layout & Typography --- */
+main {
+  padding: 0 150px;
+}
+
+section {
+  padding: 100px 0;
+  min-height: 80vh;
+}
+
 h1, h2, h3 {
-  color: #BB86FC; /* A vibrant violet for primary headings */
-  font-weight: 600;
+  color: var(--white);
+  margin: 0 0 20px 0;
 }
 
-h1 { font-size: 3rem; }
-h2 { font-size: 2.5rem; border-bottom: 2px solid #03DAC6; display: inline-block; padding-bottom: 10px; margin-bottom: 40px; }
+h1 {
+  font-size: clamp(40px, 8vw, 80px); /* Responsive font size */
+}
+
+h2 {
+  font-size: clamp(28px, 5vw, 40px);
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+h2::after {
+  content: '';
+  display: block;
+  width: 200px;
+  height: 1px;
+  background-color: var(--light-slate);
+  margin-left: 20px;
+}
 
 a {
-  color: #03DAC6; /* A bright teal for links, creating a beautiful contrast */
+  color: var(--accent);
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: all 0.25s ease;
 }
 
-a:hover {
-  color: #BB86FC; /* Links turn violet on hover */
+.cta-button {
+  color: var(--accent);
+  background-color: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 1rem 1.75rem;
+  font-size: 1rem;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
-/* --- Layout: Sections --- */
-section {
-  padding: 100px 5%; /* Generous padding for a spacious feel */
-  min-height: 80vh;
+.cta-button:hover {
+  background-color: rgba(100, 255, 218, 0.1);
+}
+
+/* --- 3. Component-Specific Styles --- */
+
+/* Header */
+header {
+  display: flex;
+  justify-content: flex-end; /* Aligns items to the right */
+  align-items: center;
+  padding: 20px 50px;
+  position: fixed; /* Makes it stick to the top */
+  top: 0;
+  width: calc(100% - 100px); /* Full width minus padding */
+  z-index: 100; /* Ensures it's above other content */
+  background-color: rgba(10, 25, 47, 0.85); /* Semi-transparent background */
+  backdrop-filter: blur(10px); /* Frosted glass effect */
+  transition: all 0.25s ease;
+}
+  /* ... Existing header styles ... */
+nav a {
+  color: var(--slate);
+  font-family: var(--font-mono);
+  margin: 0 0 0 20px; /* Adds space ONLY to the left of each item */
+  padding: 10px;
+  font-size: 0.9rem;
+  transition: color 0.25s ease;
+}
+
+nav a:hover {
+  color: var(--accent); /* Highlight on hover */
+}
+
+/* Social Links */
+.social-links {
+  position: fixed;
+  bottom: 0;
+  left: 40px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  text-align: center;
+  gap: 20px;
 }
 
-/* --- Header & Navigation --- */
-header {
-  background-color: rgba(18, 18, 18, 0.8);
-  backdrop-filter: blur(10px);
-  padding: 1rem 5%;
-  position: fixed; /* Sticky header that stays on top */
-  width: 90%;
-  top: 0;
-  z-index: 1000;
+.social-links::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 90px;
+  background-color: var(--slate);
+}
+
+.social-links a {
+  font-size: 1.5rem;
+  color: var(--slate);
+}
+.social-links a:hover {
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* Home Section */
+#home {
+  display: flex;
+  align-items: center; /* Vertically center the content */
+}
+
+.home-container { /* NEW */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+}
+
+.home-text { /* NEW */
+  flex: 3; /* Give more space to text */
+}
+
+.home-image { /* NEW */
+  flex: 2; /* Give less space to the image */
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
-nav a {
-  margin: 0 20px;
-  font-weight: 500;
+.profile-picture { /* NEW */
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  object-fit: cover; /* Prevents image from stretching */
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 25px rgba(100, 255, 218, 0.3);
+  transition: all 0.3s ease-in-out;
+}
+
+.profile-picture:hover { /* NEW */
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(100, 255, 218, 0.5);
+}
+
+#home .subtitle {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+#home .summary {
+  max-width: 600px;
+  margin-bottom: 40px;
   font-size: 1.1rem;
 }
 
-/* --- Specific Section Styling --- */
-#home h1 {
-  margin-bottom: 0.5rem;
+/* About Section */
+.about-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
 }
-
-#home p {
-  font-size: 1.5rem;
-  color: #cfcfcf;
+.about-section h3 {
+  color: var(--accent);
+  font-family: var(--font-mono);
 }
+.about-section ul {
+  list-style-type: '↳'; /* Fun list style */
+  padding-left: 20px;
+}
+.about-section li { padding-left: 10px; margin-bottom: 5px; }
 
+
+/* Projects Section */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
 .project-card {
-  background-color: #1e1e1e;
+  background-color: var(--light-navy);
   padding: 2rem;
-  border-radius: 10px;
-  margin-top: 20px;
-  max-width: 600px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
 }
-
 .project-card:hover {
-  transform: translateY(-10px); /* Lifts the card on hover */
-  box-shadow: 0 8px 30px rgba(187, 134, 252, 0.2);
+  transform: translateY(-7px);
+  box-shadow: 0 20px 30px -15px rgba(2, 12, 27, 0.7);
+}
+.project-tech {
+  margin-top: auto; /* Pushes links to the bottom */
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--light-slate);
+}
+.project-links {
+  margin-top: 20px;
+  font-size: 1.2rem;
+}
+.project-links a {
+  color: var(--slate);
+  margin-right: 20px;
+}
+.project-links a:hover { color: var(--accent); }
+
+/* Skills Section */
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 800px;
+}
+.skill-category h3 {
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+.skill-category ul {
+  list-style: none;
+  padding: 0;
+}
+.skill-category li::before {
+  content: '▹';
+  color: var(--accent);
+  margin-right: 10px;
 }
 
-footer {
+/* Contact Section */
+#contact {
   text-align: center;
-  padding: 2rem;
-  background-color: #1e1e1e;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+#contact p {
+  margin-bottom: 40px;
+}
+
+/* --- 4. Responsive Design --- */
+@media (max-width: 1080px) {
+  main { padding: 0 100px; }
+  .social-links { display: none; }
+  .home-container { /* NEW: Stack layout on smaller screens */
+    flex-direction: column-reverse; 
+    text-align: center;
+  }
+  .home-image { margin-bottom: 2rem; }
+  .profile-picture { width: 250px; height: 250px; }
+}
+@media (max-width: 768px) {
+  main { padding: 0 50px; }
+  h2::after { width: 100px; }
 }
