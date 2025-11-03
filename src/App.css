@@ -1,0 +1,91 @@
+/* src/App.css */
+
+/* --- Universal Style & Dark Theme --- */
+body {
+  background-color: #121212; /* A deep, rich black */
+  color: #e0e0e0; /* A soft, easy-to-read white */
+  font-family: 'Poppins', sans-serif; /* A modern, clean font (add from Google Fonts for best results) */
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+/* --- Typography & Accent Colors --- */
+h1, h2, h3 {
+  color: #BB86FC; /* A vibrant violet for primary headings */
+  font-weight: 600;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.5rem; border-bottom: 2px solid #03DAC6; display: inline-block; padding-bottom: 10px; margin-bottom: 40px; }
+
+a {
+  color: #03DAC6; /* A bright teal for links, creating a beautiful contrast */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #BB86FC; /* Links turn violet on hover */
+}
+
+/* --- Layout: Sections --- */
+section {
+  padding: 100px 5%; /* Generous padding for a spacious feel */
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* --- Header & Navigation --- */
+header {
+  background-color: rgba(18, 18, 18, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 1rem 5%;
+  position: fixed; /* Sticky header that stays on top */
+  width: 90%;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+}
+
+nav a {
+  margin: 0 20px;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+/* --- Specific Section Styling --- */
+#home h1 {
+  margin-bottom: 0.5rem;
+}
+
+#home p {
+  font-size: 1.5rem;
+  color: #cfcfcf;
+}
+
+.project-card {
+  background-color: #1e1e1e;
+  padding: 2rem;
+  border-radius: 10px;
+  margin-top: 20px;
+  max-width: 600px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px); /* Lifts the card on hover */
+  box-shadow: 0 8px 30px rgba(187, 134, 252, 0.2);
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  background-color: #1e1e1e;
+}
